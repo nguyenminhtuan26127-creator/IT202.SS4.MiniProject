@@ -4,15 +4,15 @@ use ShopManager;
 
 create table Categories (
 	category_id int primary key auto_increment,
-    category_name varchar(255)
+    category_name varchar(255) not null 
 );
 
 create table Products (
 	product_id int primary key auto_increment,
-    product_name varchar(255),
-    price decimal(10,2),
+    product_name varchar(255) not null,
+    price decimal(10,2) not null,
     stock int,
-    category_id int,
+    category_id int not null,
     foreign key(category_id) references Categories(category_id)
 );
 
@@ -30,7 +30,8 @@ values
     
 update Products
 set price = 26000000
-where product_id = 1;
+where product_name = 'iphone 15'
+	and product_id > 0;
 
 update Products
 set stock = stock + 10
